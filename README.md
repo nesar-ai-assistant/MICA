@@ -23,6 +23,12 @@ python pipelines_server.py
 # Pipelines server runs at http://localhost:9099
 ```
 
+If there is a busy port issue, use
+
+```bash
+lsof -ti:8000 -ti:9099 2>/dev/null | xargs kill -9 2>/dev/null; echo "Killed processes on ports 8000 and 9099"
+```
+
 ### 3. Configure Open WebUI
 
 In Open WebUI, go to **Settings → Connections → OpenAI API**:
